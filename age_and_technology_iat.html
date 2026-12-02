@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age and Technology IAT</title>
+<style>
+:root{--ink:#202536;--muted:#687086;--bg:#f4f6fb;--card:#fff;--accent:#5267c9;--accent2:#e9edff;--line:#dfe4ef;--good:#18794e;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:850px;margin:28px auto;padding:0 16px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 28px #25305a0c}
+h1,h2{line-height:1.2;margin-top:0}h1{font-size:clamp(1.8rem,4vw,2.5rem)}h2{font-size:1.4rem}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pillbox{background:#f7f8fc;border:1px solid var(--line);padding:14px;border-radius:12px}.pillbox strong{display:block;margin-bottom:4px}
+button{border:0;border-radius:11px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;background:var(--accent);color:white}
+button.secondary{background:#eef0f7;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.muted{color:var(--muted)}.small{font-size:.9rem}.key{display:inline-flex;min-width:36px;justify-content:center;border:1px solid #aab2c4;border-bottom-width:3px;border-radius:7px;padding:3px 9px;font-weight:800;background:#fff}
+.taskhead{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}.taskhead div{padding:12px;border-radius:12px;background:var(--accent2);text-align:center;font-weight:700}.stimulus{min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(2rem,7vw,3.4rem);font-weight:800;letter-spacing:.01em;border:1px dashed var(--line);border-radius:14px;margin:16px 0;background:#fcfcff}
+.progress{height:9px;background:#e8ebf3;border-radius:99px;overflow:hidden;margin:12px 0 20px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.feedback{min-height:28px;text-align:center;font-weight:700}.good{color:var(--good)}.bad{color:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}th{background:#f7f8fc}
+.hidden{display:none}.notice{padding:12px 14px;background:#fff8e7;border:1px solid #f1dfae;border-radius:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.taskhead{gap:8px}.taskhead div{font-size:.9rem;padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="intro">
+  <div class="eyebrow">Implicit Association Test · Student demonstration</div>
+  <h1>Age and Technology</h1>
+  <p><strong>Research question:</strong> Are younger people more readily associated with modern technology, and older people with traditional technology?</p>
+  <h2>What this test explores</h2>
+  <p>People may encounter cultural stereotypes that associate younger generations with digital devices and older generations with older or traditional technologies. This task explores whether those associations affect how quickly participants sort words. It does <strong>not</strong> measure actual technological ability, and the stereotypes are not facts about individuals.</p>
+  <div class="grid">
+    <div class="pillbox"><strong>Social categories</strong>Young people<br>Older people</div>
+    <div class="pillbox"><strong>Attribute categories</strong>Modern technology<br>Traditional technology</div>
+  </div>
+  <h2 style="margin-top:24px">How to respond</h2>
+  <p>Each trial shows one word. Sort it into the category shown on the left or right by pressing the matching key:</p>
+  <div class="grid">
+    <div class="pillbox"><strong><span class="key">E</span> Left-hand category</strong>Use the E key.</div>
+    <div class="pillbox"><strong><span class="key">I</span> Right-hand category</strong>Use the I key.</div>
+  </div>
+  <p class="small muted">If you make an error, a red X appears. Press the correct key to continue. Try to be both quick and accurate. Your response times and accuracy are recorded in this browser session and can be downloaded as a CSV file at the end. No name or identifying information is requested.</p>
+  <div class="notice small"><strong>Important:</strong> This is a classroom demonstration, not a validated diagnostic or psychological assessment. Results can be influenced by familiarity with words, reading speed, device and keyboard differences, and the order of blocks.</div>
+  <div class="actions"><button id="begin">Begin instructions</button></div>
+</section>
+
+<section class="card hidden" id="instructions">
+  <div class="eyebrow">Before you begin</div><h1>Learn the two sorting rules</h1>
+  <p>There are two combined sorting conditions. The attribute categories stay in the same positions, while the age categories switch sides.</p>
+  <h2>Condition 1 · Congruent pairing</h2>
+  <div class="grid">
+    <div class="pillbox"><strong><span class="key">E</span> Young OR Modern</strong>Young, teenager, student, smartphone, laptop, tablet, app, social media</div>
+    <div class="pillbox"><strong><span class="key">I</span> Older OR Traditional</strong>Older, senior, grandparent, landline, typewriter, radio, newspaper, film camera</div>
+  </div>
+  <h2 style="margin-top:22px">Condition 2 · Incongruent pairing</h2>
+  <div class="grid">
+    <div class="pillbox"><strong><span class="key">E</span> Older OR Modern</strong>Older, senior, grandparent, smartphone, laptop, tablet, app, social media</div>
+    <div class="pillbox"><strong><span class="key">I</span> Young OR Traditional</strong>Young, teenager, student, landline, typewriter, radio, newspaper, film camera</div>
+  </div>
+  <p class="small muted">Each condition contains 5 practice trials followed by 15 scored trials. The order of the two conditions is alternated between participants in a real study; this demonstration starts with congruent pairing. For a class project, consider counterbalancing the order across participants.</p>
+  <div class="actions"><button class="secondary" id="backIntro">Back</button><button id="startTest">Start practice</button></div>
+</section>
+
+<section class="card hidden" id="test">
+  <div class="eyebrow" id="blockLabel">Practice</div>
+  <h1 id="blockTitle">Congruent pairing</h1>
+  <div class="taskhead"><div id="leftLabel">E · Young OR Modern</div><div id="rightLabel">I · Older OR Traditional</div></div>
+  <p class="muted small" id="trialCounter">Trial 1 of 20</p><div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="stimulus" id="stimulus">Ready?</div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <p class="small muted" style="text-align:center">Press <span class="key">E</span> for the left category or <span class="key">I</span> for the right category.</p>
+</section>
+
+<section class="card hidden" id="between">
+  <div class="eyebrow">Condition complete</div><h1 id="betweenTitle">Well done</h1>
+  <p id="betweenText"></p><div class="actions"><button id="nextBlock">Continue</button></div>
+</section>
+
+<section class="card hidden" id="results">
+  <div class="eyebrow">Your results</div><h1>Thank you for taking part</h1>
+  <p>Your responses have been summarised below. Compare the average response times and error rates across the two conditions. A shorter average response time in one condition may suggest that its pairings were easier for you to sort, but this small demonstration cannot establish a reliable or generalisable implicit bias.</p>
+  <div class="grid">
+    <div class="pillbox"><strong>Congruent mean RT</strong><span id="congRT">—</span></div>
+    <div class="pillbox"><strong>Incongruent mean RT</strong><span id="incongRT">—</span></div>
+    <div class="pillbox"><strong>Congruent accuracy</strong><span id="congAcc">—</span></div>
+    <div class="pillbox"><strong>Incongruent accuracy</strong><span id="incongAcc">—</span></div>
+  </div>
+  <h2 style="margin-top:24px">Interpretation</h2><p id="interpretation"></p>
+  <div class="actions"><button id="download">Download response data (CSV)</button><button class="secondary" id="restart">Restart test</button></div>
+  <p class="small muted">CSV includes condition, practice/scored status, stimulus, correct response, participant response, accuracy and response time in milliseconds. Data is not sent to a server.</p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const screens = ["intro","instructions","test","between","results"];
+function show(id){screens.forEach(s=>$(s).classList.toggle("hidden",s!==id));}
+const words = {
+ young:["young","teenager","student"],
+ older:["older","senior","grandparent"],
+ modern:["smartphone","laptop","tablet","app","social media"],
+ traditional:["landline","typewriter","radio","newspaper","film camera"]
+};
+const blocks = [
+ {name:"Congruent",left:"Young OR Modern",right:"Older OR Traditional",leftCats:["young","modern"],rightCats:["older","traditional"],key:"congruent"},
+ {name:"Incongruent",left:"Older OR Modern",right:"Young OR Traditional",leftCats:["older","modern"],rightCats:["young","traditional"],key:"incongruent"}
+];
+let blockIndex=0, trials=[], trialIndex=0, currentStart=0, firstKeyTime=0, records=[], waiting=false, phase="practice";
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function makeTrials(b){
+ const cats=["young","older","modern","traditional"];
+ const all=[];
+ // Five practice trials, sampled across categories.
+ const practiceCats=shuffle([...cats,"young"] ).slice(0,5);
+ practiceCats.forEach((cat,i)=>all.push({cat,word:words[cat][i%words[cat].length],practice:true}));
+ // Fifteen scored trials, balanced as closely as possible across the four categories.
+ const scoredCats=shuffle(["young","young","young","young","older","older","older","older","modern","modern","modern","modern","traditional","traditional","traditional"]);
+ scoredCats.forEach((cat,i)=>all.push({cat,word:words[cat][(i+1)%words[cat].length],practice:false}));
+ return shuffle(all.slice(0,5)).concat(shuffle(all.slice(5)));
+}
+function beginBlock(){
+ const b=blocks[blockIndex]; phase="practice"; trials=makeTrials(b);trialIndex=0;
+ $("blockLabel").textContent="Practice + scored trials";
+ $("blockTitle").textContent=b.name+" pairing";
+ $("leftLabel").textContent="E · "+b.left;$("rightLabel").textContent="I · "+b.right;
+ show("test");showTrial();
+}
+function correctKey(cat,b){return b.leftCats.includes(cat)?"e":"i";}
+function showTrial(){
+ if(trialIndex>=trials.length){finishBlock();return;}
+ const t=trials[trialIndex],b=blocks[blockIndex];
+ phase=t.practice?"practice":"scored";
+ $("blockLabel").textContent=t.practice?"Practice trial":"Scored trial";
+ $("trialCounter").textContent=(t.practice?"Practice":"Scored")+" · "+(t.practice?trials.slice(0,5).indexOf(t)+1:trialIndex-4)+" of "+(t.practice?5:15);
+ $("bar").style.width=((trialIndex+1)/trials.length*100)+"%";
+ $("stimulus").textContent=t.word;$("feedback").textContent="";$("feedback").className="feedback";
+ waiting=true;currentStart=performance.now();
+}
+let errorOnCurrentTrial=false, firstResponseTime=null, firstResponseKey=null;
+function respond(key){
+ if(!waiting)return;
+ const t=trials[trialIndex],b=blocks[blockIndex],expected=correctKey(t.cat,b);
+ const rt=Math.round(performance.now()-currentStart);
+ if(key!==expected){
+  if(!errorOnCurrentTrial){errorOnCurrentTrial=true;firstResponseTime=rt;firstResponseKey=key;}
+  waiting=false;
+  $("feedback").textContent="✕ Incorrect — press the other key to continue";
+  $("feedback").className="feedback bad";
+  return;
+ }
+ waiting=false;
+ const responseTime=firstResponseTime===null?rt:firstResponseTime;
+ const participantKey=firstResponseKey===null?key:firstResponseKey;
+ records.push({condition:b.key,trial_type:t.practice?"practice":"scored",stimulus:t.word,stimulus_category:t.cat,correct_key:expected,participant_key:participantKey,correct:!errorOnCurrentTrial,response_time_ms:responseTime});
+ $("feedback").textContent=errorOnCurrentTrial?"✓ Correct key — error recorded":"✓ Correct";
+ $("feedback").className="feedback good";
+ errorOnCurrentTrial=false;firstResponseTime=null;firstResponseKey=null;
+ setTimeout(()=>{trialIndex++;showTrial();},350);
+}
+function finishBlock(){
+ const b=blocks[blockIndex];
+ const scored=records.filter(r=>r.condition===b.key&&r.trial_type==="scored");
+ const avg=scored.length?Math.round(scored.reduce((s,r)=>s+r.response_time_ms,0)/scored.length):0;
+ const acc=scored.length?Math.round(scored.filter(r=>r.correct).length/scored.length*100):0;
+ $("betweenTitle").textContent=b.name+" condition complete";
+ $("betweenText").textContent=`You completed this condition. Your scored-trial average response time was ${avg} ms and accuracy was ${acc}%. Take a short pause before the next condition.`;
+ $("nextBlock").textContent=blockIndex===0?"Start incongruent condition":"View results";
+ show("between");
+}
+function results(){
+ const stats={};
+ ["congruent","incongruent"].forEach(k=>{
+  const a=records.filter(r=>r.condition===k&&r.trial_type==="scored");
+  stats[k]={rt:a.length?Math.round(a.reduce((s,r)=>s+r.response_time_ms,0)/a.length):0,acc:a.length?Math.round(a.filter(r=>r.correct).length/a.length*100):0};
+ });
+ $("congRT").textContent=stats.congruent.rt+" ms";$("incongRT").textContent=stats.incongruent.rt+" ms";
+ $("congAcc").textContent=stats.congruent.acc+"%";$("incongAcc").textContent=stats.incongruent.acc+"%";
+ const diff=stats.incongruent.rt-stats.congruent.rt;
+ $("interpretation").textContent=diff>0?`Your mean response time was ${diff} ms slower in the incongruent condition. This pattern is consistent with the expected IAT effect for the hypothesised pairing, but one person's result from a short demonstration is not conclusive.`:diff<0?`Your mean response time was ${Math.abs(diff)} ms slower in the congruent condition. This is the reverse of the hypothesised pattern in this session. It does not prove the absence of a stereotype; practice, word familiarity, order and other factors can affect performance.`:"Your mean response times were the same in both conditions. This session does not show a response-time difference.";
+ show("results");
+}
+$("begin").onclick=()=>show("instructions");$("backIntro").onclick=()=>show("intro");
+$("startTest").onclick=()=>{blockIndex=0;records=[];beginBlock();};
+$("nextBlock").onclick=()=>{if(blockIndex===0){blockIndex=1;beginBlock();}else results();};
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(k==="e"||k==="i"){e.preventDefault();respond(k);}});
+$("download").onclick=()=>{
+ const cols=["condition","trial_type","stimulus","stimulus_category","correct_key","participant_key","correct","response_time_ms"];
+ const lines=[cols.join(","),...records.map(r=>cols.map(c=>JSON.stringify(r[c])).join(","))];
+ const blob=new Blob([lines.join("\n")],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="age_technology_iat_responses.csv";a.click();URL.revokeObjectURL(url);
+};
+$("restart").onclick=()=>{records=[];blockIndex=0;show("intro");};
+</script>
+</body></html>
